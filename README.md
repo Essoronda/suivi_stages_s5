@@ -35,6 +35,13 @@ uv run manage.py runserver
 Puis <http://localhost:8000/> pour les offres de stage, <http://localhost:8000/entreprises/>
 pour les entreprises partenaires, et <http://localhost:8000/admin/> pour l'administration.
 
+Les tests :
+
+```bash
+uv run pytest
+uv run pytest --cov=stages --cov-report=term-missing   # avec la couverture
+```
+
 ## Les points de reprise
 
 **Une séance manquée ne doit bloquer personne.** Chaque TP a donc deux tags :
@@ -61,9 +68,11 @@ comprenez, et la soutenance de fin de semestre porte sur *votre* dépôt et *vot
 
 ## État du dépôt
 
-Le code s'arrête à la fin de la séance Vues, URLs, templates : le modèle de données du suivi des
+Le code s'arrête à la fin de la séance Tests et TDD : le modèle de données du suivi des
 stages dans `stages/models/`, entièrement administrable, et quatre pages publiques — la liste et
 le détail des offres, la liste et le détail des entreprises — bâties sur un gabarit commun.
+Chaque offre affiche ses places restantes. Une suite de tests pytest couvre le tout, dont un test
+marqué `xfail` qui consigne un défaut connu, à réparer à la séance Formulaires.
 La convention de stage et l'évaluation arriveront plus tard, avec les séances qui en ont besoin.
 
 `uv run manage.py loaddata demo` charge des entreprises, des étudiants, des offres et quelques
