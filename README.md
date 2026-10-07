@@ -35,12 +35,6 @@ uv run manage.py runserver
 Puis <http://localhost:8000/> pour les offres de stage, <http://localhost:8000/entreprises/>
 pour les entreprises partenaires, et <http://localhost:8000/admin/> pour l'administration.
 
-Les tests :
-
-```bash
-uv run pytest
-```
-
 ## Les points de reprise
 
 **Une séance manquée ne doit bloquer personne.** Chaque TP a donc deux tags :
