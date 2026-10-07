@@ -32,4 +32,4 @@ class Offre(models.Model):
         # ses statuts, plutôt que d'écrire la chaîne "retenue" en dur.
         retenue = self.candidatures.model.Statut.RETENUE
         retenues = self.candidatures.filter(statut=retenue).count()
-        return self.nb_places - retenues
+        return max(self.nb_places - retenues, 0)
