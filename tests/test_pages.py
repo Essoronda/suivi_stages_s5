@@ -34,3 +34,12 @@ def test_le_detail_d_une_entreprise_liste_ses_offres(client, offre):
     )
 
     assert offre.titre in reponse.content.decode()
+
+
+def test_une_offre_sans_place_apparait_complete(client, offre, etudiants):
+    for etudiant in etudiants[:2]:
+        offre.candidatures.create(etudiant=etudiant, statut="retenue")
+
+    contenu = client.get(reverse("stages:liste_offres")).content.decode()
+
+    assert "complète" in contenu
