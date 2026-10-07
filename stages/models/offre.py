@@ -25,3 +25,7 @@ class Offre(models.Model):
 
     def __str__(self):
         return f"{self.titre} — {self.entreprise.nom}"
+
+    @property
+    def places_restantes(self):
+        return self.nb_places
