@@ -28,8 +28,12 @@ class Offre(models.Model):
 
     @property
     def places_restantes(self):
-        # Candidature importe Offre : on passe par la relation pour atteindre
-        # ses statuts, plutôt que d'écrire la chaîne "retenue" en dur.
-        retenue = self.candidatures.model.Statut.RETENUE
-        retenues = self.candidatures.filter(statut=retenue).count()
+        # La liste des offres annote nb_retenues pour toutes les offres en une
+        # requête ; une offre chargée seule compte ses retenues elle-même.
+        retenues = getattr(self, "nb_retenues", None)
+        if retenues is None:
+            # Candidature importe Offre : on passe par la relation pour
+            # atteindre ses statuts, plutôt que d'écrire "retenue" en dur.
+            retenue = self.candidatures.model.Statut.RETENUE
+            retenues = self.candidatures.filter(statut=retenue).count()
         return max(self.nb_places - retenues, 0)
