@@ -43,3 +43,10 @@ def test_une_offre_sans_place_apparait_complete(client, offre, etudiants):
     contenu = client.get(reverse("stages:liste_offres")).content.decode()
 
     assert "complète" in contenu
+
+
+def test_une_offre_avec_des_places_n_apparait_pas_complete(client, offre):
+    contenu = client.get(reverse("stages:liste_offres")).content.decode()
+
+    assert "complète" not in contenu
+    assert "2 sur 2" in contenu

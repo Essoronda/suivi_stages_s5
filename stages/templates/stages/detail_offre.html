@@ -13,7 +13,14 @@
 
   <dl>
     <dt>Période</dt><dd>du {{ offre.date_debut }} au {{ offre.date_fin }}</dd>
-    <dt>Places</dt><dd>{{ offre.nb_places }}</dd>
+    <dt>Places</dt>
+    <dd>
+      {% if offre.places_restantes %}
+        {{ offre.places_restantes }} restante{{ offre.places_restantes|pluralize }} sur {{ offre.nb_places }}
+      {% else %}
+        <strong>complète</strong> ({{ offre.nb_places }} place{{ offre.nb_places|pluralize }})
+      {% endif %}
+    </dd>
     <dt>Candidatures reçues</dt><dd>{{ candidatures }}</dd>
     <dt>Compétences demandées</dt>
     <dd>

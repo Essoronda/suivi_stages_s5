@@ -11,7 +11,7 @@
         <th>Intitulé</th>
         <th>Entreprise</th>
         <th>Période</th>
-        <th>Places</th>
+        <th>Places restantes</th>
         <th>Compétences demandées</th>
       </tr>
     </thead>
@@ -21,7 +21,13 @@
           <td><a href="{% url 'stages:detail_offre' offre.pk %}">{{ offre.titre }}</a></td>
           <td>{{ offre.entreprise.nom }}</td>
           <td>{{ offre.date_debut }} → {{ offre.date_fin }}</td>
-          <td>{{ offre.nb_places }}</td>
+          <td>
+            {% if offre.places_restantes %}
+              {{ offre.places_restantes }} sur {{ offre.nb_places }}
+            {% else %}
+              <strong>complète</strong>
+            {% endif %}
+          </td>
           <td>
             {% for competence in offre.competences.all %}
               <span class="etiquette">{{ competence.libelle }}</span>
