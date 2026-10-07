@@ -28,4 +28,5 @@ class Offre(models.Model):
 
     @property
     def places_restantes(self):
-        return self.nb_places
+        retenues = self.candidatures.filter(statut="retenue").count()
+        return self.nb_places - retenues
