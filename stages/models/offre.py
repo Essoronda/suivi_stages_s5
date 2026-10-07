@@ -28,5 +28,8 @@ class Offre(models.Model):
 
     @property
     def places_restantes(self):
-        retenues = self.candidatures.filter(statut="retenue").count()
+        # Candidature importe Offre : on passe par la relation pour atteindre
+        # ses statuts, plutôt que d'écrire la chaîne "retenue" en dur.
+        retenue = self.candidatures.model.Statut.RETENUE
+        retenues = self.candidatures.filter(statut=retenue).count()
         return self.nb_places - retenues
