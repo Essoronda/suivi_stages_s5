@@ -1,5 +1,7 @@
 from django.urls import reverse
 
+from stages.models import Offre
+
 
 def test_la_liste_des_offres_montre_l_entreprise(client, offre):
     reponse = client.get(reverse("stages:liste_offres"))
@@ -50,3 +52,20 @@ def test_une_offre_avec_des_places_n_apparait_pas_complete(client, offre):
 
     assert "complète" not in contenu
     assert "2 sur 2" in contenu
+
+
+def test_la_liste_des_offres_ne_coute_pas_une_requete_par_offre(
+    client, offre, etudiants, django_assert_num_queries
+):
+    for numero in range(5):
+        autre = Offre.objects.create(
+            entreprise=offre.entreprise,
+            titre=f"Offre {numero}",
+            description="Une de plus.",
+            date_debut=offre.date_debut,
+            date_fin=offre.date_fin,
+        )
+        autre.candidatures.create(etudiant=etudiants[0], statut="retenue")
+
+    with django_assert_num_queries(2):
+        client.get(reverse("stages:liste_offres"))
