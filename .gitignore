@@ -10,6 +10,7 @@ db.sqlite3-journal
 # Outils
 .pytest_cache/
 .ruff_cache/
+.coverage
 
 # Fichiers statiques collectés
 /staticfiles/
