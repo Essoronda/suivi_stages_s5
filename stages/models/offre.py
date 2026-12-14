@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 
 from .competence import Competence
@@ -26,6 +27,14 @@ class Offre(models.Model):
     def __str__(self):
         return f"{self.titre} — {self.entreprise.nom}"
 
+
+    def clean(self):
+        # La garde obligatoire (sinon TypeError si un champ est vide / None)
+        if self.date_debut and self.date_fin and self.date_fin < self.date_debut:
+            raise ValidationError(
+                {"date_fin": "Le stage ne peut pas finir avant de commencer."}
+            )
+    
     @property
     def places_restantes(self):
         # La liste des offres annote nb_retenues pour toutes les offres en une

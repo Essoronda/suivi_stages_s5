@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.timezone import now
 
 from .etudiant import Etudiant
 from .offre import Offre
@@ -16,7 +17,7 @@ class Candidature(models.Model):
     offre = models.ForeignKey(
         Offre, on_delete=models.CASCADE, related_name="candidatures"
     )
-    date_depot = models.DateField("date de dépôt", auto_now_add=True)
+    date_depot = models.DateField("date de dépôt", default=now)
     statut = models.CharField(max_length=10, choices=Statut, default=Statut.DEPOSEE)
 
     class Meta:

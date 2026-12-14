@@ -1,0 +1,19 @@
+{% extends "stages/base.html" %}
+
+{% block titre %}Candidater — {{ offre.titre }}{% endblock %}
+
+{% block contenu %}
+  <h1>Candidater à « {{ offre.titre }} »</h1>
+
+  <p class="chapeau">
+    {{ etudiant }} ({{ etudiant.matricule }}), vous candidatez auprès de
+    <a href="{% url 'stages:detail_entreprise' offre.entreprise.pk %}">{{ offre.entreprise.nom }}</a>.
+  </p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Déposer ma candidature</button>
+  </form>
+
+  <p><a href="{% url 'stages:detail_offre' offre.pk %}">Retour à l'offre</a></p>
+{% endblock %}

@@ -40,6 +40,10 @@ INSTALLED_APPS = [
     "stages",
 ]
 
+LOGIN_REDIRECT_URL="satges:liste_offres"
+LOGIN_REDIRECT_URL = "stages:liste_offres"
+LOGIN_URL="/comptes/login/"
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",

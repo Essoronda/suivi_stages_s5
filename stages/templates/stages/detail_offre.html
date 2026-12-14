@@ -35,5 +35,35 @@
   <h2>Description</h2>
   <p>{{ offre.description }}</p>
 
-  <p><a href="{% url 'stages:liste_offres' %}">Retour aux offres</a></p>
+  <h2>Candidatures<h2/>
+    <ul>
+      {% for candidature in  offre.candidatures.all %}
+        <li>
+          {{ candidature.date_depot }}-{{ candidature.etudiant.matricule }}
+            {% if candidature.statut == 'deposee' %}
+              <form method = "POST"  action = "{% url 'stages:changer_statut_candidature' candidature.id %}">
+                {% csrf_token %}
+                <button type="submit" name = "statut" value = "retenue">Accepter</button>
+                <button type="submit" name = "statut" value ="refusee">Refuser</button>
+              </form>
+            {% elif candidature.statut == "refusee" %}
+              <em>Refussée 🤩️🤩️🤩️🤩️! </em>
+            {% elif candidature.statut == "retenue" %}
+              <em>Retenue 😇️😇️😇️😇️ ! </em>
+            {% endif %}
+          </li>
+      {% empty%}
+        <li class="discret">aucune candidature</li>
+      {% endfor %}
+    </ul>
+
+  {%if perms.stages.add_candidature%}
+    <p>
+      <a href="{% url 'stages:candidature_offre' offre.id %}">Candidater!</a>
+    </p>
+  {% endif %}
+
+  <p>
+    <a href="{% url 'stages:liste_offres' %}">Retour aux offres</a>
+  </p>
 {% endblock %}
