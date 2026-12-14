@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <title>Convention de stage {{ convention.numero }}</title>
+    <style>
+      @page { size: A4; margin: 2cm; }
+      body { font-family: "DejaVu Serif", serif; font-size: 11pt; line-height: 1.45; }
+      h1 { text-align: center; margin-bottom: 0.2cm; }
+      .numero { text-align: center; font-family: monospace; margin-top: 0; }
+      .mention { border: 2px solid #a00; color: #a00; text-align: center;
+                 font-weight: bold; padding: 0.3cm; margin: 0.6cm 0; }
+      .signe { border: 2px solid #060; color: #060; text-align: center;
+               font-weight: bold; padding: 0.3cm; margin: 0.6cm 0; }
+      h2 { font-size: 12pt; border-bottom: 1px solid #444; margin-top: 0.8cm; }
+      dl { margin: 0; }
+      dt { font-weight: bold; float: left; width: 4.5cm; clear: left; }
+      dd { margin-left: 4.5cm; }
+      .signatures { display: flex; justify-content: space-between; margin-top: 1.2cm; }
+      .signature { border: 1px solid #444; width: 31%; height: 3.5cm; padding: 0.2cm;
+                   box-sizing: border-box; }
+      .signature strong { display: block; }
+      .signature span { color: #555; font-size: 9pt; }
+    </style>
+  </head>
+  <body>
+    <h1>Convention de stage</h1>
+    <p class="numero">{{ convention.numero }}</p>
+
+    {% if convention.date_signature %}
+      <p class="signe">Signée le {{ convention.date_signature|date:"j F Y" }}</p>
+    {% else %}
+      <p class="mention">PROJET (non signée)</p>
+    {% endif %}
+
+    <h2>Les parties</h2>
+    <dl>
+      <dt>Institut</dt>
+      <dd>IFNTI de Sokodé</dd>
+      <dt>Entreprise</dt>
+      <dd>{{ stage.candidature.offre.entreprise.nom }}, {{ stage.candidature.offre.entreprise.ville }}</dd>
+      <dt>Étudiant</dt>
+      <dd>
+        {{ stage.candidature.etudiant.nom }} {{ stage.candidature.etudiant.prenom }},
+        matricule {{ stage.candidature.etudiant.matricule }},
+        promotion {{ stage.candidature.etudiant.promotion }}
+      </dd>
+    </dl>
+
+    <h2>Le stage</h2>
+    <dl>
+      <dt>Sujet</dt>
+      <dd>{{ stage.sujet }}</dd>
+      <dt>Dates</dt>
+      <dd>
+        du {{ stage.candidature.offre.date_debut|date:"j F Y" }}
+        au {{ stage.candidature.offre.date_fin|date:"j F Y" }}
+      </dd>
+      <dt>Tuteur en entreprise</dt>
+      <dd>{{ stage.tuteur_entreprise }}</dd>
+      <dt>Enseignant référent</dt>
+      <dd>{{ stage.enseignant_referent }}</dd>
+    </dl>
+
+    <div class="signatures">
+      <div class="signature"><strong>L'étudiant</strong><span>{{ stage.candidature.etudiant }}</span></div>
+      <div class="signature"><strong>L'entreprise</strong><span>{{ stage.candidature.offre.entreprise.nom }}</span></div>
+      <div class="signature"><strong>L'IFNTI</strong><span>Sokodé</span></div>
+    </div>
+  </body>
+</html>

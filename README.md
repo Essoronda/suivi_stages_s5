@@ -20,6 +20,12 @@ Ce dépôt ne contient **que le code** ; les énoncés de TP sont distribués su
 Le fichier `.python-version` épingle Python 3.14 et `uv` l'installe au besoin — toute la classe
 travaille ainsi sur la même version, donc sur les mêmes messages d'erreur.
 
+WeasyPrint, qui produit les PDF, a besoin des bibliothèques système de Pango et Cairo :
+
+```bash
+sudo apt install libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+```
+
 ## Démarrer
 
 ```bash

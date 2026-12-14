@@ -1,6 +1,9 @@
+from django.contrib.auth.models import Permission
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
-from stages.models import etudiant
+from stages.models import Entreprise
 from stages.models.candidature import Candidature
 
 
@@ -123,7 +126,7 @@ def test_tuteur_autre_entreprise_ne_peut_pas_publier_une_offre(client, tuteur_co
     response=client.post(
         reverse(
             "stages:publier_offre",
-            args=[offre.pk]),
+            args=[offre.entreprise.pk]),
     )
     
     assert response.status_code==404
@@ -138,3 +141,52 @@ def test_un_etudiant_ne_peut_pas_publier_une_offre(client, etudiants, offre):
     )
     
     assert response.status_code==403
+
+
+def test_un_anonyme_ne_peut_pas_voir_les_statistiques(client):
+    reponse = client.get(reverse("stages:statistiques"))
+    assert reponse.status_code == 302
+    assert reponse.headers["Location"].startswith("/comptes/login/")
+
+
+def test_un_connecte_sans_permission_ne_peut_pas_voir_les_statistiques(client, etudiants):
+    client.force_login(etudiants[0].user)
+    assert client.get(reverse("stages:statistiques")).status_code == 403
+
+
+def test_un_enseignant_autorise_voit_les_statistiques(client, enseignant):
+    enseignant.user.user_permissions.add(
+        Permission.objects.get(codename="voir_statistiques")
+    )
+    client.force_login(enseignant.user)
+    reponse = client.get(reverse("stages:statistiques"))
+    assert reponse.status_code == 200
+    assert "Taux de placement" in reponse.content.decode()
+
+
+def test_la_page_des_statistiques_coute_un_nombre_fixe_de_requetes(
+    client, enseignant
+):
+    enseignant.user.user_permissions.add(
+        Permission.objects.get(codename="voir_statistiques")
+    )
+    client.force_login(enseignant.user)
+
+    def compter_requetes() -> int:
+        with CaptureQueriesContext(connection) as requetes:
+            assert client.get(reverse("stages:statistiques")).status_code == 200
+        return len(requetes)
+
+    petit_jeu = compter_requetes()
+    Entreprise.objects.bulk_create(
+        [
+            Entreprise(
+                nom=f"Entreprise {numero}",
+                ville="Sokodé",
+                secteur="Divers",
+                contact="contact@example.com",
+            )
+            for numero in range(300)
+        ]
+    )
+    assert compter_requetes() == petit_jeu

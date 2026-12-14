@@ -4,8 +4,7 @@ from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
 from stages.forms import OffreForm
-from stages.models import Candidature, Entreprise, Offre, candidature
-from stages.models.etudiant import Etudiant
+from stages.models import Candidature, Entreprise, Offre
 
 
 def liste_offres(request):
@@ -26,7 +25,9 @@ def liste_offres(request):
 
 def detail_offre(request, pk):
     offre = get_object_or_404(
-        Offre.objects.select_related("entreprise").prefetch_related("competences", "candidatures__etudiant"),
+        Offre.objects.select_related("entreprise").prefetch_related(
+            "competences", "candidatures__etudiant", "candidatures__stage__convention"
+        ),
         pk=pk,
     )
     #print(offre, offre.candidatures.statut)
@@ -43,7 +44,7 @@ def publier_offre(request: HttpRequest, pk: int) -> HttpResponse:
     """
     Publie une offre pour une entreprise donnée.
     """
-    entreprise = get_object_or_404(Entreprise, pk=pk)
+    entreprise = get_object_or_404(Entreprise, pk=pk, tuteurs__user=request.user)
     if request.method == "POST":
         form=OffreForm(request.POST)
         if form.is_valid():

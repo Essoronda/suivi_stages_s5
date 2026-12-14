@@ -13,6 +13,9 @@
       <nav>
         <a href="{% url 'stages:liste_offres' %}">Offres</a>
         <a href="{% url 'stages:liste_entreprises' %}">Entreprises</a>
+        {% if perms.stages.voir_statistiques %}
+          <a href="{% url 'stages:statistiques' %}">Statistiques</a>
+        {% endif %}
         {% if user.is_authenticated %}
             <span class="discret">{{ user.username }}</span>
             <form method="post" action="{% url 'logout' %}" class="inline">

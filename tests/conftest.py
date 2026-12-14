@@ -3,7 +3,16 @@ import datetime
 import pytest
 from django.contrib.auth.models import Group, Permission, User
 
-from stages.models import Competence, Entreprise, Etudiant, Offre
+from stages.models import (
+    Candidature,
+    Competence,
+    Convention,
+    EnseignantReferent,
+    Entreprise,
+    Etudiant,
+    Offre,
+    Stage,
+)
 from stages.models.tuteur_entreprise import TuteurEntreprise
 
 
@@ -75,8 +84,10 @@ def etudiants(db, groupe_etudiant)-> list[Etudiant]:
 
 @pytest.fixture
 def tuteur(entreprise)-> TuteurEntreprise:
+    user = User.objects.create_user(username="super tuteur")
+    user.user_permissions.add(Permission.objects.get(codename="add_offre"))
     tuteur= TuteurEntreprise(
-        user=User.objects.create_user(username="super tuteur"),
+        user=user,
         entreprise=entreprise,
         nom="Tuteur",
         prenom="Mickel",
@@ -97,8 +108,10 @@ def tuteur_concurrent(db)-> TuteurEntreprise:
         secteur="Services informatiques",
         contact="contact@kara-numerique.example",
     )
-    return TuteurEntreprise(
-        user=User.objects.create_user(username="super tuteurconcurrent"),
+    user = User.objects.create_user(username="super tuteurconcurrent")
+    user.user_permissions.add(Permission.objects.get(codename="add_offre"))
+    tuteur = TuteurEntreprise(
+        user=user,
         entreprise=entreprise_concurrente,
         nom="Tuteur Concurrent",
         prenom="Mickel Concurrent",
@@ -106,3 +119,59 @@ def tuteur_concurrent(db)-> TuteurEntreprise:
         date_naissance=datetime.date(1997, 1, 1),
         email="mickelconcurrent@entreprise.exemple"
     )
+    tuteur.save()
+    return tuteur
+
+
+@pytest.fixture
+def enseignant(db) -> EnseignantReferent:
+    return EnseignantReferent.objects.create(
+        user=User.objects.create_user(username="super enseignant"),
+        nom="Akakpo",
+        prenom="Nadège",
+        sexe="F",
+        date_naissance=datetime.date(1982, 9, 17),
+        email="nadege.akakpo@ifnti.example",
+    )
+
+
+@pytest.fixture
+def creer_stage(entreprise, etudiants, tuteur, enseignant):
+    """Fabrique un stage, avec sa candidature et son offre, à la demande."""
+
+    def creer(indice: int = 0) -> Stage:
+        offre = Offre.objects.create(
+            entreprise=entreprise,
+            titre=f"Offre {indice}",
+            description="Une offre de plus.",
+            date_debut=datetime.date(2027, 4, 5),
+            date_fin=datetime.date(2027, 6, 25),
+        )
+        candidature = Candidature.objects.create(
+            etudiant=etudiants[indice % len(etudiants)], offre=offre
+        )
+        return Stage.objects.create(
+            candidature=candidature,
+            tuteur_entreprise=tuteur,
+            enseignant_referent=enseignant,
+            sujet=f"Sujet {indice}",
+        )
+
+    return creer
+
+
+@pytest.fixture
+def stage(creer_stage) -> Stage:
+    return creer_stage()
+
+
+@pytest.fixture
+def convention(stage) -> Convention:
+    return Convention.objects.create(stage=stage)
+
+
+@pytest.fixture
+def convention_signee(convention) -> Convention:
+    convention.date_signature = datetime.date(2027, 3, 11)
+    convention.save()
+    return convention

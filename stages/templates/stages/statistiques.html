@@ -1,0 +1,83 @@
+{% extends "stages/base.html" %}
+
+{% block titre %}Statistiques{% endblock %}
+
+{% block contenu %}
+  <h1>Statistiques</h1>
+
+  <p class="discret">
+    <a href="{% url 'stages:statistiques_pdf' %}">Version imprimable (PDF)</a>
+  </p>
+
+  <h2>Taux de placement par promotion</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Promotion</th>
+        <th>Étudiants</th>
+        <th>Placés</th>
+        <th>Taux</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ligne in placements %}
+        <tr>
+          <td>{{ ligne.promotion }}</td>
+          <td>{{ ligne.nb_etudiants }}</td>
+          <td>{{ ligne.nb_places }}</td>
+          <td>{{ ligne.taux }} %</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4">Aucun étudiant enregistré.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Bilan par entreprise</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Entreprise</th>
+        <th>Offres</th>
+        <th>Places offertes</th>
+        <th>Candidatures</th>
+        <th>Stages obtenus</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for entreprise in entreprises %}
+        <tr>
+          <td>{{ entreprise.nom }}</td>
+          <td>{{ entreprise.nb_offres }}</td>
+          <td>{{ entreprise.places }}</td>
+          <td>{{ entreprise.nb_candidatures }}</td>
+          <td>{{ entreprise.nb_stages }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5">Aucune entreprise enregistrée.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Compétences les plus demandées</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Compétence</th>
+        <th>Offres qui la demandent</th>
+        <th>Étudiants qui l'ont</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for competence in competences %}
+        <tr>
+          <td>{{ competence.libelle }}</td>
+          <td>{{ competence.nb_offres }}</td>
+          <td>{{ competence.nb_etudiants }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="3">Aucune compétence demandée.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

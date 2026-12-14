@@ -5,7 +5,6 @@ from django.core.exceptions import ValidationError
 
 from stages.models import Offre
 
-
 # @pytest.mark.xfail(
 #     strict=True,
 #     reason="Aucune règle ne compare encore les deux dates : à réparer "

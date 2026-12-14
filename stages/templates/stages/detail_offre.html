@@ -66,4 +66,16 @@
   <p>
     <a href="{% url 'stages:liste_offres' %}">Retour aux offres</a>
   </p>
+
+  {% if offre.candidatures.all %}
+    {% for candidature in offre.candidatures.all %}
+      {% if candidature.stage.convention %}
+        <p>
+          <a href="{% url 'stages:convention_pdf' candidature.stage.pk %}">
+            Voir la convention {{ candidature.stage.convention.numero }} (PDF)
+          </a>
+        </p>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
 {% endblock %}

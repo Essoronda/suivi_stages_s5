@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <title>Statistiques des stages</title>
+    <style>
+      @page { size: A4; margin: 1.6cm; }
+      body { font-family: "DejaVu Sans", sans-serif; font-size: 9.5pt; }
+      h1 { margin: 0 0 0.2cm; }
+      .date { color: #555; margin-top: 0; }
+      h2 { font-size: 11pt; margin-top: 0.6cm; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 0.12cm 0.2cm; border-bottom: 1px solid #ccc; }
+      th { border-bottom: 2px solid #888; }
+      td.nombre, th.nombre { text-align: right; }
+    </style>
+  </head>
+  <body>
+    <h1>Statistiques des stages</h1>
+    <p class="date">Édité le {{ aujourd_hui|date:"j F Y" }} — IFNTI de Sokodé</p>
+
+    <h2>Taux de placement par promotion</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Promotion</th>
+          <th class="nombre">Étudiants</th>
+          <th class="nombre">Placés</th>
+          <th class="nombre">Taux</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ligne in placements %}
+          <tr>
+            <td>{{ ligne.promotion }}</td>
+            <td class="nombre">{{ ligne.nb_etudiants }}</td>
+            <td class="nombre">{{ ligne.nb_places }}</td>
+            <td class="nombre">{{ ligne.taux }} %</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4">Aucun étudiant enregistré.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h2>Bilan par entreprise</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Entreprise</th>
+          <th class="nombre">Offres</th>
+          <th class="nombre">Places offertes</th>
+          <th class="nombre">Candidatures</th>
+          <th class="nombre">Stages obtenus</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entreprise in entreprises %}
+          <tr>
+            <td>{{ entreprise.nom }}</td>
+            <td class="nombre">{{ entreprise.nb_offres }}</td>
+            <td class="nombre">{{ entreprise.places }}</td>
+            <td class="nombre">{{ entreprise.nb_candidatures }}</td>
+            <td class="nombre">{{ entreprise.nb_stages }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5">Aucune entreprise enregistrée.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h2>Compétences les plus demandées</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Compétence</th>
+          <th class="nombre">Offres qui la demandent</th>
+          <th class="nombre">Étudiants qui l'ont</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for competence in competences %}
+          <tr>
+            <td>{{ competence.libelle }}</td>
+            <td class="nombre">{{ competence.nb_offres }}</td>
+            <td class="nombre">{{ competence.nb_etudiants }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="3">Aucune compétence demandée.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>

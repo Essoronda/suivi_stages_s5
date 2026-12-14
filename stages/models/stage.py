@@ -19,5 +19,10 @@ class Stage(models.Model):
     )
     sujet = models.CharField(max_length=200)
 
+    class Meta:
+        # Une permission qui ne correspond à aucune opération CRUD : elle
+        # garde une page de consultation, d'où son nom à nous.
+        permissions = [("voir_statistiques", "Peut consulter les statistiques")]
+
     def __str__(self):
         return f"{self.sujet} ({self.candidature.etudiant})"
